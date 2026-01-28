@@ -1,36 +1,90 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# La Reina del Chaco - E-commerce de Miel
 
-## Getting Started
+Plataforma de e-commerce para la venta de miel artesanal del Chaco Boliviano.
 
-First, run the development server:
+## 🚀 Tecnologías
 
+- **Next.js 16** - Framework React
+- **TypeScript** - Tipado estático
+- **Prisma** - ORM para base de datos
+- **Supabase** - Autenticación y base de datos PostgreSQL
+- **Tailwind CSS** - Estilos
+- **Zustand** - Gestión de estado
+
+## 📋 Requisitos Previos
+
+- Node.js 18+ 
+- npm o yarn
+- Cuenta de Supabase
+- Cuenta de Vercel (para deployment)
+
+## 🛠️ Instalación Local
+
+1. Clona el repositorio:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <tu-repo-url>
+cd honey-market
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Instala las dependencias:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Configura las variables de entorno:
+   - Copia `.env.example` a `.env`
+   - Completa las variables con tus credenciales de Supabase
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Ejecuta las migraciones de Prisma:
+```bash
+npx prisma generate
+npx prisma db push
+```
 
-## Learn More
+5. Inicia el servidor de desarrollo:
+```bash
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+6. Abre [http://localhost:3000](http://localhost:3000)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🌐 Deployment en Vercel
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Variables de Entorno Requeridas:
 
-## Deploy on Vercel
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+- `SUPABASE_SERVICE_ROLE_KEY`
+- `DATABASE_URL`
+- `DIRECT_URL`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Pasos:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Conecta tu repositorio de GitHub a Vercel
+2. Configura las variables de entorno en Vercel
+3. Deploy automático en cada push a main/master
+
+## 📁 Estructura del Proyecto
+
+```
+honey-market/
+├── prisma/              # Esquema de base de datos
+├── public/              # Archivos estáticos
+├── src/
+│   ├── app/            # Rutas de Next.js
+│   ├── components/     # Componentes React
+│   ├── lib/            # Utilidades y configuración
+│   ├── store/          # Estado global (Zustand)
+│   └── types/          # Tipos TypeScript
+└── ...
+```
+
+## 🔐 Autenticación
+
+El proyecto usa Supabase Auth con roles:
+- **CUSTOMER**: Usuario normal
+- **ADMIN**: Administrador con acceso al panel
+
+## 📝 Licencia
+
+Proyecto privado - Todos los derechos reservados

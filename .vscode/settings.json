@@ -1,0 +1,7 @@
+{
+    "css.lint.unknownAtRules": "ignore",
+    "remote.ports.autoForward": true,
+    "remote.ports.openBrowser": false,
+    "ports.autoForward": true,
+    "ports.openBrowser": false
+}
